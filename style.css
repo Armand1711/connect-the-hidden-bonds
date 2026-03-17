@@ -1,64 +1,8 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: #f5f0e8;
-  color: #3d2b1f;
-  text-align: center;
-  padding: 20px;
-  min-height: 100vh;
-}
-
-header h1 {
-  font-size: 2.8rem;
-  color: #5e0b15;
-  margin-bottom: 8px;
-}
-
-#bond-map {
-  background: white;
-  border: 4px solid #5e0b15;
-  border-radius: 16px;
-  padding: 20px;
-  margin: 20px auto;
-  max-width: 800px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-}
-
-#puzzle-area {
-  max-width: 620px;
-  margin: 30px auto;
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-}
-
-button {
-  background: #ff6f00;
-  color: white;
-  border: none;
-  padding: 16px 40px;
-  font-size: 1.2rem;
-  border-radius: 8px;
-  cursor: pointer;
-  margin: 20px auto;
-  display: block;
-}
-
-.piece {
-  width: 110px;
-  height: 110px;
-  background: #ddd;
-  border: 3px solid #5e0b15;
-  margin: 8px;
-  cursor: grab;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:#f5f0e8; color:#3d2b1f; }
+.screen { max-width:420px; margin:0 auto; padding:20px; min-height:100vh; }
+h1 { font-size:2.6rem; color:#5e0b15; }
+button { background:#ff6f00; color:white; padding:16px; border:none; border-radius:8px; width:100%; font-size:1.1rem; }
+.hero-image { height:220px; background:#ddd; margin:20px 0; border-radius:12px; }
+.stats { display:flex; justify-content:center; gap:20px; font-size:0.95rem; color:#5e0b15; }
+.puzzle-card { background:white; padding:18px; margin:12px 0; border-radius:12px; text-align:left; font-weight:600; }

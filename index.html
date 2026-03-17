@@ -8,21 +8,36 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </head>
 <body>
-  <header>
+  <!-- SCREEN 01: LANDING -->
+  <div id="screen-landing" class="screen">
     <h1>CONNECT THE HIDDEN BONDS</h1>
-    <p>Union Masonic Temple • Kimberley</p>
-  </header>
-
-  <div id="bond-map">
-    <svg id="map-svg" width="100%" height="340" viewBox="0 0 800 340"></svg>
+    <div class="hero-image">Temple Image</div>
+    <div class="stats">
+      <span>1886</span> • <span>5-10 min</span> • <span>4 puzzles</span>
+    </div>
+    <button id="start-btn">START DISCOVERY →</button>
   </div>
 
-  <div id="puzzle-container">
-    <h2 id="puzzle-title">Puzzle 1: Rebuild the Temple</h2>
+  <!-- SCREEN 02: PUZZLE MENU -->
+  <div id="screen-menu" class="screen" style="display:none;">
+    <h2>Your Progress • 0/4</h2>
+    <div class="puzzle-card" data-puzzle="1">1. Piece Together History</div>
+    <div class="puzzle-card" data-puzzle="2">2. Decode the Symbols</div>
+    <div class="puzzle-card" data-puzzle="3">3. Connect the Network</div>
+  </div>
+
+  <!-- SCREEN 03-05: PUZZLES (will switch dynamically) -->
+  <div id="screen-puzzle" class="screen" style="display:none;">
+    <h2 id="puzzle-title"></h2>
     <div id="puzzle-area"></div>
   </div>
 
-  <button id="next-btn" style="display:none;">Next Puzzle →</button>
+  <!-- SCREEN 06: REFLECTION -->
+  <div id="screen-reflection" class="screen" style="display:none;">
+    <h2>Puzzle Complete!</h2>
+    <div id="final-map"></div>
+    <button id="explore-btn">EXPLORE MORE HERITAGE</button>
+  </div>
 
   <script src="script.js"></script>
 </body>
