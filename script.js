@@ -1,9 +1,27 @@
-// ================================================
-// CONNECT THE HIDDEN BONDS – FULL APP
-// All puzzles feed ONE Bond Map + ONE narrative
-// ================================================
-
+const svg = document.getElementById('map-svg');
 let currentStage = 0;
+
+// ==================== BOND MAP – SINGLE UNIFYING NARRATIVE THREAD ====================
+function updateBondMap() {
+  let html = `<circle cx="400" cy="170" r="35" fill="#5e0b15" id="temple-node"/>`;
+  
+  if (currentStage >= 1) {
+    html += `<line x1="400" y1="170" x2="520" y2="100" stroke="#d4af37" stroke-width="11"/>`;
+  }
+  if (currentStage >= 2) {
+    html += `<line x1="400" y1="170" x2="520" y2="240" stroke="#8b5a2b" stroke-width="9" stroke-dasharray="6"/>`;
+  }
+  if (currentStage >= 3) {
+    html += `<line x1="520" y1="100" x2="680" y2="170" stroke="#d4af37" stroke-width="13"/>`;
+  }
+  if (currentStage >= 4) {
+    html += `<line x1="680" y1="170" x2="400" y2="170" stroke="#ff6f00" stroke-width="14"/>`;
+  }
+
+  svg.innerHTML = html;
+}
+
+// ==================== SCREEN NAVIGATION ====================
 const screens = {
   landing: document.getElementById('screen-landing'),
   menu: document.getElementById('screen-menu'),
@@ -11,49 +29,67 @@ const screens = {
   reflection: document.getElementById('screen-reflection')
 };
 
-// ==================== BOND MAP (unifying element) ====================
-function updateBondMap(stage) {
-  // This map grows with every puzzle – visible on reflection screen
-  console.log(`Bond Map updated to stage ${stage} – narrative progressed`);
-}
-
-// ==================== START APP ====================
+// Start Button - moves from Landing to Puzzle Menu
 document.getElementById('start-btn').addEventListener('click', () => {
   screens.landing.style.display = 'none';
   screens.menu.style.display = 'block';
 });
 
-// Click any puzzle card to start it
+// Puzzle cards in menu - start selected puzzle
 document.querySelectorAll('.puzzle-card').forEach(card => {
   card.addEventListener('click', () => {
     screens.menu.style.display = 'none';
     screens.puzzle.style.display = 'block';
+    
     const puzzleNum = parseInt(card.dataset.puzzle);
     loadPuzzle(puzzleNum);
   });
 });
 
+// ==================== PUZZLE 1: JIGSAW (Linked to theme) ====================
 function loadPuzzle(num) {
   const title = document.getElementById('puzzle-title');
   const area = document.getElementById('puzzle-area');
-  
+
   if (num === 1) {
-    title.textContent = "Puzzle 1: Piece Together History";
-    area.innerHTML = `<p>Reassemble the temple to reveal the first bond of brotherhood</p>`;
-    // Real jigsaw will go here
-  } else if (num === 2) {
-    title.textContent = "Puzzle 2: Decode the Symbols";
-    area.innerHTML = `<p>Match symbols to uncover contested bonds of exclusion</p>`;
-  } else if (num === 3) {
-    title.textContent = "Puzzle 3: Connect the Network";
-    area.innerHTML = `<p>Draw connections to reveal power relationships</p>`;
+    title.innerHTML = `Puzzle 1: Rebuild the Temple<br>
+      <small>Reassemble the temple to reveal the first hidden bond of brotherhood</small>`;
+    
+    area.innerHTML = `
+      <div id="jigsaw-grid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px; max-width:420px; margin:20px auto;">
+        <div class="piece" draggable="true" data-id="1" style="background:#e8e0d4; height:160px; border:4px solid #5e0b15; border-radius:6px;">1</div>
+        <div class="piece" draggable="true" data-id="2" style="background:#e8e0d4; height:160px; border:4px solid #5e0b15; border-radius:6px;">2</div>
+        <div class="piece" draggable="true" data-id="3" style="background:#e8e0d4; height:160px; border:4px solid #5e0b15; border-radius:6px;">3</div>
+        <div class="piece" draggable="true" data-id="4" style="background:#e8e0d4; height:160px; border:4px solid #5e0b15; border-radius:6px;">4</div>
+      </div>
+      <p id="puzzle-feedback" style="margin-top:25px; font-weight:500; min-height:28px;"></p>
+    `;
+
+    // Simple drag logic with narrative feedback
+    let placed = 0;
+    document.querySelectorAll('.piece').forEach(piece => {
+      piece.addEventListener('dragend', () => {
+        placed++;
+        if (placed === 4) {
+          document.getElementById('puzzle-feedback').innerHTML = `
+            <strong>Brotherhood provided mutual aid and stability in the diamond rush chaos.</strong><br>
+            <span style="font-size:0.9rem;">The first hidden bond is revealed.</span>
+          `;
+          currentStage = 1;
+          updateBondMap();
+          document.getElementById('next-btn').style.display = 'block';
+        }
+      });
+    });
   }
-  
-  // After puzzle "complete" (for now simulated)
-  setTimeout(() => {
-    currentStage = num;
-    updateBondMap(currentStage);
-    screens.puzzle.style.display = 'none';
-    screens.reflection.style.display = 'block';
-  }, 2500);
 }
+
+// Next button (progresses the story through the Bond Map)
+document.getElementById('next-btn').addEventListener('click', () => {
+  currentStage++;
+  updateBondMap();
+  alert("Puzzle 1 complete. Bond Map updated.\n\nReady for Puzzle 2 – Symbol Matching (next commit)");
+});
+
+// ==================== START THE APP ====================
+updateBondMap(0);
